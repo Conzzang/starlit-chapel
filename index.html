@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>별빛 예배당 · Starlit Chapel</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "trystero": "https://cdn.jsdelivr.net/npm/trystero@0.27.0/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="kakao-banner" hidden role="region" aria-label="브라우저 안내">
+    <span>원활한 실시간 접속을 위해 우측 하단 <strong>⋯</strong> 메뉴에서 <strong>Safari / Chrome으로 열기</strong>를 눌러주세요.</span>
+    <button id="kakao-close" type="button">닫기</button>
+  </div>
+
+  <div id="underwater-tint" aria-hidden="true"></div>
+  <canvas id="scene"></canvas>
+  <div id="top-hud">
+    <div class="top-left">
+      <div class="caption">
+        <div class="caption-head">
+          <h1>별빛 예배당</h1>
+          <button id="hint-toggle" type="button" aria-label="조작 안내 보기/숨기기" aria-expanded="false" title="조작 안내 보기/숨기기">?</button>
+        </div>
+        <p class="hint"><span class="keys">WASD 이동 · 빈 땅/가구 클릭 이동 · 좌드래그 시점 · 우드래그 방향조향 · Space 점프 · 수영 중 X 잠수 · 1~6 스킬 · /도움말</span><span class="touch">조이스틱 끝까지 밀면 달리기 · 빈 땅/가구 터치 이동 · 핀치로 당기면 1인칭</span></p>
+      </div>
+    </div>
+    <div class="top-center">
+      <div id="hud-compass" aria-live="off">
+        <span class="dir-badge" id="compass-dir">북 (N) · 0°</span>
+        <span class="sep">|</span>
+        <span class="kst-time" id="kst-clock">00:00 KST</span>
+      </div>
+      <button id="now-playing" type="button" title="LP 턴테이블 열기">💿 <span id="np-text">재생 중인 곡 없음</span></button>
+    </div>
+    <div class="top-right">
+      <div class="top-right-main">
+        <div id="hud-count" aria-live="polite"></div>
+        <button id="prayer-btn" type="button" aria-label="기도 올리기">🙏 기도 올리기</button>
+      </div>
+      <div class="top-right-tools">
+        <button id="autofollow-btn" type="button" class="off" aria-label="WoW 자동 시점 켜기" title="시점 모드: 자유 시점 (클릭해 WoW 자동 추적으로)">🧭</button>
+        <button id="lp-quick-btn" type="button" aria-label="LP 턴테이블 열기" title="LP 턴테이블 (공동 DJ)">💿</button>
+        <button id="mute-btn" type="button" aria-label="소리 끄기">🔊</button>
+      </div>
+    </div>
+    <div id="stamina-hud" aria-hidden="true">
+      <div class="breath-label"><span>🏃 달리기</span><span id="stamina-sec">7초</span></div>
+      <div class="breath-track"><div id="stamina-fill"></div></div>
+    </div>
+  </div>
+  <div id="version-banner" hidden role="alert"><span></span><button type="button">새로고침</button></div>
+
+  <div id="breath-hud" aria-hidden="true">
+    <div class="breath-label"><span>🫧 수중 호흡</span><span id="breath-sec">25초</span></div>
+    <div class="breath-track"><div id="breath-fill"></div></div>
+  </div>
+
+  <div id="prayer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="prayer-title">
+    <form class="prayer-card" autocomplete="off">
+      <h3 id="prayer-title">예수님께 기도 올리기</h3>
+      <p>짧은 기도제목을 적으면 금빛 빛 입자와 함께 하늘로 기도가 올라가며 지체들과 나눌 수 있습니다.</p>
+      <input id="prayer-input" type="text" maxlength="40" placeholder="예: 예수님, 이번 한 주도 평안과 은혜 가운데 지켜주세요" enterkeyhint="send">
+      <div class="prayer-actions">
+        <button id="prayer-cancel" type="button">취소</button>
+        <button id="prayer-send" type="submit">기도 올리기</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="prayer-labels" aria-hidden="true"></div>
+  <div id="bubbles" aria-hidden="true"></div>
+  <div id="interact-hint" aria-hidden="true"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="joystick" aria-hidden="true"><div class="knob"></div></div>
+  <div id="hotbar">
+    <button id="emote-btn" type="button" aria-label="감정표현과 포즈" aria-expanded="false" aria-controls="emote-panel">😊</button>
+  </div>
+  <div id="emote-panel" hidden role="menu" aria-label="감정표현과 포즈"></div>
+  <button id="dive-btn" type="button" aria-label="잠수">🫧 잠수</button>
+  <button id="jump-btn" type="button" aria-label="점프">점프</button>
+
+  <div id="jukebox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="jb-title">
+    <div class="jukebox-card">
+      <div class="jb-head">
+        <h3 id="jb-title">💿 모닥불 옆 LP 턴테이블</h3>
+        <button id="jb-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <p class="jb-sub">곡을 고르면 함께 있는 모두가 같은 구간을 동시에 듣습니다. 오디오 파일을 끌어다 놓으면 실시간 청음회가 열립니다.</p>
+      <div class="jb-status">
+        <div class="jb-status-info">
+          <div class="jb-status-title" id="jb-now-title">재생 중인 곡 없음</div>
+          <div class="jb-status-meta" id="jb-now-meta">아래 목록에서 곡을 고르거나 파일을 올려 주세요</div>
+        </div>
+        <button id="jb-stop" type="button">정지</button>
+      </div>
+      <div class="jb-list" id="jb-list" role="listbox" aria-label="수록곡 목록"></div>
+      <label id="jb-dropzone" for="jb-file">
+        🎵 내 음원(.mp3 · .m4a · .wav)을 여기에 끌어다 놓거나 클릭해 실시간 함께 듣기
+        <input id="jb-file" type="file" accept="audio/*" hidden>
+      </label>
+      <div class="jb-vol-row">
+        <span>🔈 음악 크기</span>
+        <input id="jb-vol" type="range" min="0" max="100" value="75">
+      </div>
+    </div>
+  </div>
+
+  <div id="instrument-bar" hidden role="region" aria-label="건반 연주">
+    <div class="inst-head">
+      <div class="inst-title-wrap">
+        <span id="inst-title">🎹 어쿠스틱 펠트 피아노</span>
+        <span id="inst-midi">키보드(A~; / W~P) · 터치 연주</span>
+      </div>
+      <div class="inst-controls">
+        <button id="inst-oct-down" type="button" title="옥타브 내리기 (Z)">◀ 옥타브</button>
+        <span id="inst-oct-label" style="font-size:11.5px;min-width:34px;text-align:center">C4</span>
+        <button id="inst-oct-up" type="button" title="옥타브 올리기 (X)">옥타브 ▶</button>
+        <button id="inst-sustain" type="button" title="서스테인 페달 유지">페달</button>
+        <button id="inst-close" type="button" title="일어나기 (Esc)">일어나기</button>
+      </div>
+    </div>
+    <div class="inst-keys" id="inst-keys"></div>
+  </div>
+  <div id="chat">
+    <div class="chat-head">
+      <span class="chat-title">대화</span>
+      <button id="chat-toggle" type="button" aria-expanded="true">접기</button>
+    </div>
+    <div id="chat-log" role="log" aria-live="polite" aria-label="채팅"></div>
+    <div class="chat-row">
+      <input id="chat-input" type="text" placeholder="메시지 입력" autocomplete="off" enterkeyhint="send" aria-label="채팅 메시지">
+      <button id="chat-send" type="button" aria-label="전송">➤</button>
+    </div>
+  </div>
+
+  <div id="lobby" role="dialog" aria-modal="true" aria-labelledby="lobby-title">
+    <form class="lobby-card" autocomplete="off">
+      <h2 id="lobby-title">별빛 예배당 입장</h2>
+      <p class="lede">닉네임과 캐릭터를 고르면 언덕 위 예배당과 정원으로 들어갑니다. 방 코드를 비우면 공개 광장, 코드를 넣으면 같은 코드를 넣은 사람끼리만 만납니다.</p>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="nick">닉네임</label>
+          <input id="nick" type="text" maxlength="12" placeholder="방문자" enterkeyhint="next">
+        </div>
+        <div>
+          <label class="field-label" for="room-code">방 코드 (선택)</label>
+          <input id="room-code" type="password" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="비우면 공개 광장" enterkeyhint="go">
+        </div>
+      </div>
+      <div class="avatar-area">
+        <canvas id="preview" aria-hidden="true"></canvas>
+        <div>
+          <span class="field-label" id="avatar-label">캐릭터</span>
+          <div id="avatar-list" role="radiogroup" aria-labelledby="avatar-label"></div>
+        </div>
+      </div>
+      <p id="lobby-status" role="status"></p>
+      <button id="join" type="submit" disabled>입장하기</button>
+    </form>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
