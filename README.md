@@ -6,7 +6,7 @@
 A cozy **browser-based 3D social world**: walk around a hilltop chapel and garden under a starry sky with friends.
 No install, no sign-up, no backend server. Open the link on desktop or mobile and you're in.
 
-> 스크린샷 자리 / Screenshot placeholder — `docs/screenshot.png`
+![별빛 예배당 게임 화면 — 예배당, 모닥불 광장, 2층 집과 수영장 / Starlit Chapel in-game screenshot](docs/screenshot.webp)
 
 **목차 / Contents**
 - [한국어 사용 설명서](#-한국어-사용-설명서)
