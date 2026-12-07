@@ -2,8 +2,10 @@
 // 메시지는 { t: 종류, v: 프로토콜 버전, ...내용 } 한 가지 모양이고, 종류(t)별 핸들러를 on()으로 등록해 받는다.
 import { joinRoom, defaultRelayUrls } from 'trystero';
 
-// 이 프로젝트를 고쳐 따로 배포한다면 APP_ID 를 자기만의 값으로 바꾸세요. 값이 다르면 서로 다른 세계로 분리됩니다.
-const APP_ID = 'starlit-chapel-oss';
+// 세계 구분 이름: 사이트 주소(호스트)마다 자동으로 따로 분리된다.
+// 그래서 누가 이 게임을 자기 사이트에 올려도, 다른 사람 사이트의 접속자와 섞이지 않는다 (코드 수정 불필요).
+// 주의: 같은 사이트라도 주소가 다르면(예: 미리보기 주소와 정식 주소) 다른 세계가 되므로 친구들과 같은 주소를 쓴다.
+const APP_ID = `starlit-chapel-oss@${(typeof location !== 'undefined' && location.hostname) || 'local'}`;
 // 응답하지 않아 콘솔 오류와 초기 지연만 유발하는 릴레이는 제외한다
 const RELAYS = Array.isArray(defaultRelayUrls)
   ? defaultRelayUrls.filter((url) => !url.includes('soloco.nl'))

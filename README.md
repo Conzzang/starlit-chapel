@@ -9,149 +9,43 @@ No install, no sign-up, no backend server. Open the link on desktop or mobile an
 ![별빛 예배당 게임 화면 — 예배당, 모닥불 광장, 2층 집과 수영장 / Starlit Chapel in-game screenshot](docs/screenshot.webp)
 
 **목차 / Contents**
-- [설치 가이드: 내 별빛 예배당 열기 / Install guide](#-설치-가이드-내-별빛-예배당-열기-초보자용)
+- [내 별빛 예배당 열기 · Get started](#-내-별빛-예배당-열기--get-started) — 설치 안내서 / install guide: [한국어](docs/INSTALL.ko.md) · [English](docs/INSTALL.en.md)
 - [한국어 사용 설명서](#-한국어-사용-설명서)
 - [English User Guide](#-english-user-guide)
 - [개발자용 / For developers](#-개발자용--for-developers)
 
 ---
 
-## 🚀 설치 가이드: 내 별빛 예배당 열기 (초보자용)
+## 🚀 내 별빛 예배당 열기 · Get started
 
-> **먼저 알아두세요.** 이 저장소는 "게임 파일"만 들어 있는 곳이고, 누구나 들어갈 수 있는 공식 접속 주소는 없습니다.
-> 친구들과 놀려면 **내 사이트를 직접 하나 만들어야** 합니다. 어렵지 않고, **무료**이며, 코딩을 몰라도 됩니다.
+> 이 저장소에는 누구나 들어가는 공식 접속 주소가 없습니다. **나만의 사이트를 무료로 직접 만들어** 친구들에게 주소를 보내는 방식입니다. 코딩을 몰라도 됩니다.
+> There's no official public server. **You host your own copy for free** and share the link. No coding needed.
 
-**어떤 방법을 고를까요?**
-
-| | 방법 A. 내 컴퓨터에서 실행 | 방법 B. Vercel로 인터넷에 올리기 |
+| 방법 / Option | 이런 분께 / Best for | 필요한 것 / You need |
 |---|---|---|
-| 누가 들어올 수 있나 | **내 컴퓨터에서만** (혼자 둘러보기, 시험용) | **링크를 받은 누구나** (PC · 휴대폰) |
-| 필요한 것 | Node.js 설치 | GitHub 계정 + Vercel 계정 (둘 다 무료) |
-| 걸리는 시간 | 약 5분 | 약 10분 |
-| 추천 | 먼저 구경해 보고 싶을 때 | **친구 · 가족과 함께 놀고 싶을 때** |
+| 🤖 **AI에게 도움받기** / Ask an AI | 처음이라 막막할 때 / First-timers | ChatGPT · Claude · Gemini |
+| 🌐 **인터넷에 올리기** / Put it online (Vercel) | 친구 · 가족과 함께 (휴대폰 OK) / Play with friends, phones too | 무료 Vercel 계정 / Free Vercel account |
+| 💻 **내 컴퓨터에서 실행** / Run on my computer | 혼자 구경 / Just looking around | Node.js |
 
----
+### 📖 단계별 설치 안내서 (완전 초보용) / Step-by-step guide
+- 🇰🇷 **[한국어 설치 안내서 →](docs/INSTALL.ko.md)**
+- 🇺🇸 **[English install guide →](docs/INSTALL.en.md)**
 
-### 방법 A. 내 컴퓨터에서 실행하기
+### ⚡ 1분 요약 / In a nutshell
+1. **ZIP 내려받기 / Download**: https://github.com/Conzzang/starlit-chapel/archive/refs/heads/main.zip → 압축 풀기 / unzip
+2. **인터넷에 올리기 / Put online**: [vercel.com](https://vercel.com/signup) 무료 가입 / free sign-up → **https://vercel.com/drop** 에 폴더를 끌어다 놓기 / drag the folder in → `○○○.vercel.app` 주소 완성 / your address is ready
+3. **친구에게 보내기 / Share**: 주소와 (원하면) 방 코드를 보내기 / send the address and, optionally, a room code
 
-**① Node.js 설치하기** (한 번만 하면 됩니다)
-1. https://nodejs.org 에 들어가 **LTS**라고 적힌 버튼을 눌러 내려받습니다.
-2. 내려받은 파일을 열고 "계속"과 "설치"만 눌러 설치를 마칩니다.
-
-**② 게임 파일 내려받기**
-1. 이 페이지 위쪽의 초록색 **`<> Code`** 버튼 → **Download ZIP**을 누릅니다.
-2. 내려받은 ZIP 파일을 더블클릭해서 압축을 풉니다. `starlit-chapel-main` 폴더가 생깁니다.
-
-**③ 실행하기**
-- **Mac**
-  1. **터미널** 앱을 엽니다(`Cmd + Space` → "터미널" 검색).
-  2. `cd `(cd 다음에 **띄어쓰기 한 칸**)를 입력합니다.
-  3. 압축을 푼 폴더를 터미널 창으로 **끌어다 놓고** `Enter`를 누릅니다.
-  4. `npm start`를 입력하고 `Enter`를 누릅니다.
-- **Windows**
-  1. 압축을 푼 폴더를 엽니다.
-  2. 위쪽 주소창을 클릭해 `cmd`라고 입력하고 `Enter`를 누릅니다.
-  3. 검은 창이 뜨면 `npm start`를 입력하고 `Enter`를 누릅니다.
-
-화면에 `http://localhost:3000`이 나오면 성공입니다. 브라우저(Chrome · Safari)에서 **http://localhost:3000** 을 여세요.
-
-- **혼자 멀티플레이 시험하기**: 브라우저 탭을 2개 열고 각각 입장하면 두 캐릭터가 서로 보입니다.
-- **끄기**: 터미널(검은 창)에서 `Ctrl + C`를 누르거나 창을 닫습니다.
-- ⚠️ 이 주소는 **내 컴퓨터에서만** 열립니다. 친구나 내 휴대폰으로 접속하려면 방법 B를 쓰세요.
-
----
-
-### 방법 B. Vercel로 인터넷에 올려 친구들과 함께하기
-
-[Vercel](https://vercel.com)은 웹사이트를 무료로 올려 주는 서비스입니다. 이 게임은 서버가 필요 없어서 **개인용 무료 요금제(Hobby)**로 충분합니다.
-
-**① GitHub 계정 만들기 · 저장소 복사하기 (Fork)**
-1. https://github.com 에서 가입하거나 로그인합니다. 구글 계정으로 가입해도 됩니다.
-2. 이 페이지 오른쪽 위의 **Fork** 버튼 → **Create fork**를 누릅니다.
-3. 이제 `내아이디/starlit-chapel`이라는 **나만의 복사본**이 생겼습니다.
-
-**② 나만의 세계 이름 정하기 (권장, 1분)**
-
-같은 게임을 올린 다른 사람들과 방이 섞이지 않게 나만의 이름표를 붙이는 단계입니다.
-1. 내 복사본에서 **`net.js`** 파일을 누르고, 오른쪽 위 **연필(✏️) 아이콘**을 누릅니다.
-2. 아래 줄을 찾습니다.
-   ```js
-   const APP_ID = 'starlit-chapel-oss';
-   ```
-3. 따옴표 안을 나만의 영문 이름으로 바꿉니다. 예: `'starlit-chapel-kim-family-2026'`
-4. 오른쪽 위 **Commit changes** → 다시 **Commit changes**를 누릅니다.
-
-**③ Vercel에 올리기**
-1. https://vercel.com 에서 **Continue with GitHub**로 가입하거나 로그인합니다.
-2. 대시보드에서 **Add New… → Project**를 누릅니다.
-3. 목록에서 `starlit-chapel` 옆 **Import**를 누릅니다. 목록에 안 보이면 "GitHub 권한 조정" 링크를 눌러 이 저장소 접근을 허용하세요.
-4. 설정 화면이 나오면 **아무것도 바꾸지 말고** **Deploy**를 누릅니다. 필요한 설정은 `vercel.json`에 이미 들어 있습니다.
-5. 1분쯤 지나 🎉 축하 화면이 나오면 완료입니다.
-
-**④ 친구들에게 주소 보내기**
-1. 프로젝트 화면의 **Domains**에 적힌 주소(예: `starlit-chapel-xxxx.vercel.app`)가 내 사이트입니다. 눌러서 열리는지 확인하세요.
-2. 이 주소를 카카오톡 등으로 친구들에게 보냅니다.
-3. 우리끼리만 만나려면 **방 코드**(4~16자)를 하나 정해 함께 알려 주세요. 예: "주소는 ○○, 방 코드는 `ourhome2026`"
-4. 카카오톡에서 링크를 누르면 내장 브라우저로 열릴 수 있습니다. **Safari · Chrome으로 열기**를 안내해 주세요.
-
-**⑤ 수정하거나 새 버전 받기**
-- **내가 고칠 때**: 내 GitHub 복사본에서 파일을 고치고 Commit하면, Vercel이 **자동으로 다시 올려** 1~2분 뒤 사이트에 반영됩니다.
-- **원작이 업데이트됐을 때**: 내 복사본 페이지의 **Sync fork → Update branch**를 누르면 됩니다. 이것도 자동으로 다시 올라갑니다.
-- **새 버전이 올라간 뒤**: 이미 접속해 있던 사람에게 "버전이 다르다"는 안내가 뜰 수 있습니다. 다들 **새로고침**하면 됩니다.
-
-**자주 막히는 곳**
-- **사이트를 열면 Vercel 로그인 화면이 떠요.** 미리보기 주소(주소 중간에 긴 영문·숫자가 붙은 것)를 연 경우입니다. 프로젝트 화면 **Domains**에 적힌 짧은 주소를 쓰세요.
-- **Deploy가 실패했어요.** 설정 화면에서 Framework Preset이 **Other**인지, Build/Output 설정을 직접 바꾸지 않았는지 확인하고 다시 Deploy하세요.
-- **친구가 안 보여요.** 방 코드가 같은지 확인하세요. 회사 · 학교 와이파이는 P2P 연결을 막기도 하니 휴대폰 데이터로도 시도해 보세요.
-- **비용이 드나요?** 개인 · 비상업용 Hobby 요금제는 무료입니다. 게임이 서버를 쓰지 않아서 트래픽도 매우 적습니다.
-
----
-
-## 🚀 Install guide: host your own (for beginners)
-
-> There is no official public server. To play with friends, you **host your own copy**. It's free and needs no coding.
-
-| | A. Run on your computer | B. Put it online with Vercel |
-|---|---|---|
-| Who can join | **Only you, on this computer** (trying it out) | **Anyone with the link** (desktop and mobile) |
-| You need | Node.js | Free GitHub and Vercel accounts |
-| Time | ~5 min | ~10 min |
-
-### A. Run on your computer
-1. Install the **LTS** version of Node.js from https://nodejs.org.
-2. On this page, click the green **`<> Code`** button → **Download ZIP**, then unzip it.
-3. Open a terminal in the unzipped folder.
-   - **Mac**: open Terminal, type `cd ` (with a space), drag the folder into the window and press Enter.
-   - **Windows**: open the folder, type `cmd` in the address bar and press Enter.
-4. Run `npm start`, then open **http://localhost:3000** in Chrome or Safari.
-   - Open two tabs to test multiplayer by yourself.
-   - Press `Ctrl + C` to stop.
-   - This address only works on your own computer.
-
-### B. Put it online with Vercel
-1. **Fork**: sign in to GitHub, then click **Fork → Create fork** on this page.
-2. **Name your world** (recommended): in your fork, open `net.js`, click the ✏️ icon, change `APP_ID = 'starlit-chapel-oss'` to something unique such as `'starlit-chapel-smith-family'`, then **Commit changes**. This keeps your rooms separate from other people's copies.
-3. **Deploy**
-   1. Sign in to https://vercel.com with **Continue with GitHub**.
-   2. Click **Add New… → Project**, then **Import** next to `starlit-chapel`.
-   3. Click **Deploy** without changing any settings (`vercel.json` already has them).
-4. **Share**: send friends the short address listed under **Domains** (e.g. `starlit-chapel-xxxx.vercel.app`), plus a room code if you want a private room.
-5. **Update**
-   - Edits you commit to your fork redeploy automatically.
-   - Use **Sync fork → Update branch** to pull in new versions of this project.
-
-**Troubleshooting**
-- **A Vercel login page appears.** You opened a preview URL. Use the short address under **Domains**.
-- **The build failed.** Make sure Framework Preset is **Other** and the build settings weren't changed.
-- **Friends can't see each other.** Check that everyone used the same room code. Try mobile data if a work or school network blocks P2P.
-- **Cost.** The Hobby plan is free for personal, non-commercial use. The game uses almost no bandwidth because there's no server.
+> 🤖 **AI 도구(Claude Code · Codex · Gemini CLI)를 쓴다면 / Using a coding AI?** 이렇게 말하면 됩니다 / just say:
+> "https://github.com/Conzzang/starlit-chapel 을 내 컴퓨터에 설치하고 실행해 줘. AGENTS.md를 따라 줘."
+> AI가 읽는 설치 지침은 [AGENTS.md](AGENTS.md)에 있습니다. / The agent playbook lives in [AGENTS.md](AGENTS.md).
 
 ---
 
 ## 🇰🇷 한국어 사용 설명서
 
 ### 1. 처음 들어가기
-1. 내가(또는 친구가) 만든 사이트 주소를 **Chrome 또는 Safari**에서 엽니다. 아직 사이트가 없다면 먼저 [설치 가이드](#-설치-가이드-내-별빛-예배당-열기-초보자용)를 따라 만드세요.
+1. 내가(또는 친구가) 만든 사이트 주소를 **Chrome 또는 Safari**에서 엽니다. 아직 사이트가 없다면 먼저 [설치 안내서](docs/INSTALL.ko.md)를 따라 만드세요.
    - 카카오톡 안에서 링크를 열었다면 오른쪽 아래 **⋯ → 다른 브라우저로 열기**를 눌러 주세요. 카카오톡 내장 브라우저에서는 실시간 접속이 잘 안 될 수 있습니다.
 2. **닉네임**을 적습니다(최대 12자). 비워 두면 "방문자"가 됩니다.
 3. **캐릭터**를 고릅니다. 별이 · 달이 · 로즈 · 민트 · 코코 · 구름이 6명 중 마음에 드는 친구를 누르세요.
@@ -270,7 +164,7 @@ No install, no sign-up, no backend server. Open the link on desktop or mobile an
 | `/시점` | 1인칭 · 3인칭 전환 방법 안내 |
 
 ### 8. 자주 묻는 질문
-- **친구가 안 보여요.** 방 코드가 **똑같은지**(대소문자 무관) 확인하세요. 회사·학교 와이파이처럼 P2P 연결을 막는 네트워크에서는 연결이 안 될 수 있어요. 이럴 땐 휴대폰 데이터로 시도해 보세요.
+- **친구가 안 보여요.** 모두 **같은 사이트 주소**로 들어왔는지, 방 코드가 **똑같은지**(대소문자 무관) 확인하세요. 회사·학교 와이파이처럼 P2P 연결을 막는 네트워크에서는 연결이 안 될 수 있어요. 이럴 땐 휴대폰 데이터로 시도해 보세요.
 - **소리가 안 나요.** 오른쪽 위 🔊 버튼을 확인하세요. 아이폰은 무음 스위치가 켜져 있으면 소리가 나지 않을 수 있어요.
 - **화면이 버벅여요.** 다른 탭을 닫고, 가능하면 Chrome이나 Safari 최신 버전을 사용하세요.
 - **"버전이 다르다"는 안내가 떠요.** 새 버전이 나온 것이니 페이지를 새로고침하세요.
@@ -286,7 +180,7 @@ No install, no sign-up, no backend server. Open the link on desktop or mobile an
 ## 🇺🇸 English User Guide
 
 ### 1. Getting started
-1. Open your (or a friend's) hosted copy in **Chrome or Safari**. No site yet? Follow the [install guide](#-install-guide-host-your-own-for-beginners) first. In-app browsers (e.g. KakaoTalk) may block real-time connections. Use "Open in browser".
+1. Open your (or a friend's) hosted copy in **Chrome or Safari**. No site yet? Follow the [install guide](docs/INSTALL.en.md) first. In-app browsers (e.g. KakaoTalk) may block real-time connections. Use "Open in browser".
 2. Enter a **nickname** (up to 12 characters).
 3. Pick one of six **characters**.
 4. **Room code** (optional)
@@ -369,7 +263,7 @@ Type `/help` for the full list.
 | `/autofollow` | Toggle the auto-follow camera |
 
 ### 8. FAQ
-- **Can't see my friends?** Make sure the room code is identical. Some office or school networks block P2P, so try mobile data.
+- **Can't see my friends?** Make sure everyone opened the same site address and used an identical room code. Some office or school networks block P2P, so try mobile data.
 - **No sound?** Check the 🔊 button and your phone's silent switch.
 - **"Version mismatch" notice?** A new version is out. Refresh the page.
 
@@ -401,7 +295,7 @@ Upload `dist/` to any static host. **HTTPS** is required.
 ### 커스터마이즈 / Customize
 - **캐릭터 추가 / Add a character**: `avatars.js`의 `AVATAR_PRESETS`에 한 줄을 추가합니다. 모자는 `beanie`, `cap`, `bow`, `ears`, `hair`, `halo` 중에서 고릅니다. / Add a line to `AVATAR_PRESETS` and pick one of those hats.
 - **음악 추가 / Add music**: `audio/tracks/` 폴더에 mp3, m4a, wav, ogg, opus 파일을 넣습니다. / Drop audio files into `audio/tracks/`.
-- **포크해서 배포한다면 / If you deploy a fork**: `net.js`의 `APP_ID`를 바꾸세요. 그래야 다른 배포본과 방이 섞이지 않습니다. / Change `APP_ID` in `net.js` so your rooms stay separate.
+- **세계 분리 / World separation**: `net.js`의 `APP_ID`에 사이트 주소(호스트)가 자동으로 붙어서, 배포한 사이트마다 따로 분리됩니다. 따로 고칠 필요가 없습니다. / `APP_ID` in `net.js` includes the site's hostname, so every deployment is automatically its own world.
 
 ### 기술 / Tech
 Vanilla JS (ES modules + import map, no bundler) · [Three.js](https://threejs.org/) 0.170 · [Trystero](https://github.com/dmotz/trystero) 0.27 (WebRTC P2P) · Web Audio API · Web MIDI API
